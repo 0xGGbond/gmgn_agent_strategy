@@ -1,0 +1,25 @@
+services:
+  cluster-scout:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gmgn-openapi-cluster-scout:latest
+    working_dir: /app
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      SCAN_STATE_PATH: /app/reports/.scan_state.json
+    command:
+      - python3
+      - /app/follow_wallet_loop.py
+      - --config
+      - /app/strategy_config.json
+      - --interval
+      - "60"
+      - --max-candidates
+      - "100"
+    restart: unless-stopped
+    volumes:
+      - ./strategy_config.json:/app/strategy_config.json:ro
+      - ./reports:/app/reports

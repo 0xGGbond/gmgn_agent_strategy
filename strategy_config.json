@@ -1,0 +1,28 @@
+{
+  "discovery": {
+    "chains": ["sol", "bsc"],
+    "follow_wallet": {
+      "enabled": true,
+      "limit": 20,
+      "side": "buy",
+      "pending_ttl_seconds": 1800,
+      "pending_max_candidates": 200
+    }
+  },
+  "lookback_minutes": 3,
+  "min_market_cap_usd": 80000,
+  "max_market_cap_usd": 500000,
+  "min_liquidity_usd": 20000,
+  "min_token_age_minutes": 0,
+  "breakout_pct_min": -25.0,
+  "reclaim_from_low_pct_min": 40.0,
+  "close_change_3m_pct_min": -3.0,
+  "close_change_5m_pct_min": 15.0,
+  "max_top_10_holder_rate": null,
+  "max_top_bundler_trader_percentage": null,
+  "chain_overrides": {
+    "sol": {
+      "min_token_age_minutes": 5
+    }
+  }
+}
